@@ -8,7 +8,7 @@ Dec 13, 2026 · @Sander Hahn
 
 Fortivy's whole customer lifecycle runs on the platform without staff, from the free check to renewal, except for five human gates. Those gates sit where a wrong automated decision would be illegal, harmful to a customer, or damaging to trust.
 
-**Fully automated:** lead capture, signup, domain verification, contract acceptance and e-signing, payment and invoicing, scheduling, recon, scanning, AI triage of low and medium findings, report generation and delivery, retests, dunning, renewal reminders, offboarding and data deletion.
+**Fully automated:** lead capture, signup (lead: a potential customer; capture: getting their contact details), domain verification, contract acceptance and e-signing, payment and invoicing, scheduling, recon, scanning, AI triage of low and medium findings (triage: sorting findings by real risk), report generation and delivery, retests, dunning (automatically chasing failed or late payments), renewal reminders, offboarding and data deletion.
 
 **Human gates (target: under 20 minutes per customer per month)**
 
@@ -54,12 +54,12 @@ A gate only receives work when its trigger fires; on a normal month, a customer 
 
 | Stage | What the platform does on its own | Trigger | Human gate |
 | --- | --- | --- | --- |
-| 1. Lead capture | Passive free exposure check (CT logs, DNS, tech fingerprint, breach data); scores and teaser report; email capture; adds lead to CRM with a lead score | Visitor enters a domain | None (passive only, no packets to the target) |
-| 2. Nurture | Email sequence tailored to findings and sector (e.g. NIS2 sector), invitation to a free first scan | Lead captured | None |
+| 1. Lead capture | Passive free exposure check (CT logs, DNS, tech fingerprint, breach data); scores and teaser report; email capture; adds lead to CRM (customer relationship management: the system that tracks leads and customers) with a lead score (a number for how likely a lead is to buy) | Visitor enters a domain | None (passive only, no packets to the target) |
+| 2. Nurture (regular, useful emails that keep a lead interested until they are ready to buy) | Email sequence tailored to findings and sector (e.g. NIS2 sector), invitation to a free first scan | Lead captured | None |
 | 3. Signup | Account, organization, 2FA, KvK and VAT lookup and validation | Visitor signs up | None |
 | 4. Domain verification | Issues DNS TXT token, polls DNS every 5 minutes for 72 hours, emails reminders, marks verified | Domain added | IP ranges, CDNs and shared hosting go to gate 2 |
 | 5. Contracts | Click-accept of terms, DPA and privacy statement; generates the Authorization and Scope Agreement from verified data; email-verified e-signature; stores signed PDF, hash and audit trail | Domain verified | Partner signing for an end client goes to gate 2 |
-| 6. Payment | Mollie checkout and recurring payments (iDEAL, SEPA Direct Debit, card), VAT calculated in the app including reverse charge for EU B2B, PDF invoices, plan limits | Plan chosen or free trial ends | None |
+| 6. Payment | Mollie checkout and recurring payments (iDEAL, SEPA Direct Debit, card), VAT calculated in the app including reverse charge for EU B2B (business to business), PDF invoices, plan limits | Plan chosen or free trial ends | None |
 | 7. Scheduling | Books monthly runs in the customer's time window; spreads load across workers | Authorization signed and plan active | None |
 | 8. Pre-flight | Re-verifies DNS token, authorization validity, payment status, time window; aborts and notifies on any failure | Every run | None |
 | 9. Recon and scanning | Passive then active discovery, scope check per request, non-intrusive templates, back-off on errors | Pre-flight passed | Kill switch is always available to customer and admin |
@@ -69,7 +69,7 @@ A gate only receives work when its trigger fires; on a normal month, a customer 
 | 13. Retest | Runs only the relevant checks; closes or reopens with evidence | Finding marked fixed | Inconclusive results go to gate 1 |
 | 14. New-asset alerts | Flags new subdomains and services between runs (Professional and up); auto-adds them to scope only if under a verified root | Daily discovery | Anything outside verified roots goes to gate 2 |
 | 15. Billing operations | Renewals, failed-payment retries and dunning emails, plan upgrades when limits are hit, annual-plan offers | Mollie webhooks | None |
-| 16. Customer success | Health score from logins, open criticals and retests; check-in emails; churn-risk alert to Sander | Weekly | Churn-risk accounts get a human call (optional) |
+| 16. Customer success | Health score from logins, open criticals and retests; check-in emails; churn-risk alert (churn: customers cancelling) to Sander | Weekly | Churn-risk accounts get a human call (optional) |
 | 17. Renewal of authorization | Asks the signer to reconfirm scope 30 days before expiry; pauses scanning if not reconfirmed | 11 months after signature | None |
 | 18. Offboarding | Stops all testing, offers report export for 30 days, deletes data per the DPA, sends deletion confirmation | Cancellation or non-payment | None |
 | 19. Support | AI assistant answers product and report questions from docs and the customer's own findings | Customer message | Escalates disputes, billing problems and anything about scope to gate 5 |
@@ -86,9 +86,9 @@ Each gate is a queue in the analyst console with a response target; the platform
 | 4. Compromise or illegal content | Signs of an existing breach (web shells, defacement, leaked data), child sexual abuse material or other illegal content | Legal duties and evidence handling; must not be investigated further by automation | Sander + lawyer on call | Notify customer within 4 hours; illegal content per legal advice |
 | 5. Non-standard requests | Manual pentests, custom contracts, disputes, refunds above a threshold, regulator or police requests | Commercial and legal judgment | Sander | 2 business days |
 
-**What humans never need to do:** onboarding calls, sending contracts, chasing signatures, invoicing, scheduling scans, writing reports, chasing retests, or deleting data. If any of these shows up as manual work, it is a bug in the platform.
+**What humans never need to do:** onboarding calls (calls to set up a new customer), sending contracts, chasing signatures, invoicing, scheduling scans, writing reports, chasing retests, or deleting data. If any of these shows up as manual work, it is a bug in the platform.
 
-**Learning loop:** every gate-1 decision (confirm, downgrade, reject as false positive) is stored as labelled data. Each month, compare AI verdicts with analyst decisions and raise the auto-release threshold only for categories where the AI matched the analyst at least 98% of the time over 100 or more cases.
+**Learning loop:** every gate-1 decision (confirm, downgrade, reject as false positive; false positive: a reported problem that turns out not to be real) is stored as labelled data. Each month, compare AI verdicts with analyst decisions and raise the auto-release threshold only for categories where the AI matched the analyst at least 98% of the time over 100 or more cases.
 
 ## Safety automation
 
@@ -124,7 +124,7 @@ Fortivy self-hosts nearly everything on a lean stack: one Python app (FastAPI, J
 | Secrets | Built in: SOPS-encrypted env files | No secrets service |
 | Bookkeeping | External: Dutch accounting software, fed by a monthly export of Mollie payouts and invoices | Reconciliation, VAT returns |
 | Monitoring and alerting | Lightweight uptime and error alerts (self-hosted or a free tier) | Platform health, gate response targets |
-| Threat intelligence feeds | Public feeds: CISA KEV, FIRST EPSS, NVD | Severity context and new-CVE checks against the asset inventory |
+| Threat intelligence feeds | Public feeds: CISA KEV, FIRST EPSS, NVD (KEV: US list of vulnerabilities known to be exploited; EPSS: likelihood a vulnerability gets exploited soon; NVD: the US database of all registered vulnerabilities) | Severity context and new-CVE checks (CVE: a publicly registered known vulnerability) against the asset inventory |
 
 ## Operating metrics to watch
 
@@ -132,14 +132,14 @@ A weekly automated digest to Sander shows these numbers against target; anything
 
 | Metric | Target | Why it matters |
 | --- | --- | --- |
-| Analyst minutes per customer per month | Under 20 (Essentials under 10) | The main driver of gross margin |
+| Analyst minutes per customer per month | Under 20 (Essentials under 10) | The main driver of gross margin (the share of revenue left after the direct cost of serving customers) |
 | Share of findings auto-released without review | Rising monthly, never for criticals | Shows the AI is earning trust |
 | False-positive rate in published reports | Under 5% | Customer trust |
 | Gate 1 criticals reviewed within 4 business hours | 100% | Customers act on criticals fast |
 | Signup to first report, median | Under 24 hours | Activation and conversion |
-| Domain verification completion | Over 70% of signups | The largest expected funnel drop |
+| Domain verification completion | Over 70% of signups | The largest expected funnel drop (funnel: the steps from first visit to paying customer) |
 | Out-of-scope requests blocked by the scope engine | Monitored; any spike investigated | Early warning of a scope bug |
 | Safety incidents | 0 | Legal and reputational risk |
 | Findings fixed within 30 days | Over 50% | Proof the product creates value; retention |
-| Monthly logo churn | Under 2% | Revenue durability |
+| Monthly logo churn (the share of customers who cancel each month; customers are called logos) | Under 2% | Revenue durability |
 | Manual tasks logged outside the gates | 0 | Each one is an automation bug |

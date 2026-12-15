@@ -6,12 +6,12 @@ Dec 13, 2026 · @Sander Hahn
 
 ## Summary
 
-Fortivy sells continuous, AI-driven external security testing as a monthly subscription to European SMBs and scale-ups (20 to 500 staff), starting in the Netherlands. Every customer gets verified-scope reconnaissance, vulnerability scanning, AI triage that removes false positives, and a plain-language monthly report they can hand to an auditor, insurer or customer.
+Fortivy sells continuous, AI-driven external security testing as a monthly subscription to European SMBs (small and medium-sized businesses) and scale-ups (young companies growing fast after the startup stage; both with 20 to 500 staff), starting in the Netherlands. Every customer gets verified-scope reconnaissance (mapping everything a company exposes to the internet, limited to assets it has proven it owns), vulnerability scanning, AI triage that removes false positives (triage: sorting findings by real risk; false positives: reported problems that turn out not to be real), and a plain-language monthly report they can hand to an auditor, insurer or customer.
 
-- **Why now:** the Dutch Cyberbeveiligingswet (NIS2) took effect on 15 August 2026 and puts a duty of care and board accountability on thousands of organizations. Their suppliers feel the same pressure through security questionnaires.
-- **Wedge:** priced between a free scanner and a €10k+ manual pentest, with the report quality of the latter. AI does recon, triage, reporting and retests; humans sign off on criticals and run optional manual tests.
-- **Model:** self-serve SaaS tiers from €149 to €1,490 per month, plus manual pentests and a partner channel through MSPs and web agencies.
-- **Targets (assumptions, to validate with design partners):** 10 design partners by month 3. The original target of €20k MRR at month 12 and €95k at month 24 is the upper bound. The Base scenario reaches about €12k MRR at month 12 and €45k at month 24, and needs about €20k of cash (see Financial projection).
+- **Why now:** the Dutch Cyberbeveiligingswet (NIS2: the EU cybersecurity directive that this Dutch law puts into effect) took effect on 15 August 2026 and puts a duty of care and board accountability on thousands of organizations. Their suppliers feel the same pressure through security questionnaires.
+- **Wedge (the narrow first offer that gets you into a market):** priced between a free scanner and a €10k+ manual pentest (penetration test: security experts try to break in, with permission), with the report quality of the latter. AI does recon, triage, reporting and retests; humans sign off on criticals and run optional manual tests.
+- **Model:** self-serve (customers sign up and pay without talking to sales) SaaS tiers (SaaS: software as a service, rented online by subscription; tiers: price levels) from €149 to €1,490 per month, plus manual pentests and a partner channel through MSPs (partner channel: other companies selling it for you; MSPs: managed service providers, IT firms that run IT for other companies) and web agencies.
+- **Targets (assumptions, to validate with design partners; design partners: the first friendly customers, who use the product free and help shape it):** 10 design partners by month 3. The original target of €20k MRR (monthly recurring revenue: subscription income per month) at month 12 and €95k at month 24 is the upper bound. The Base scenario reaches about €12k MRR at month 12 and €45k at month 24, and needs about €20k of cash (see Financial projection).
 - **Operating principle:** every step that can run unattended does; humans stay on legal authorization edge cases, critical-finding confirmation, manual exploitation and customer escalations.
 
 ## Problem and market
@@ -22,12 +22,12 @@ SMBs need recurring proof of security but cannot afford recurring pentests. A si
 
 **Other pull factors.**
 
-- ISO 27001 and SOC 2 audits ask for evidence of regular vulnerability management.
+- ISO 27001 (the international standard for managing information security) and SOC 2 (a US audit standard for how service companies protect customer data) audits ask for evidence of regular vulnerability management.
 - Cyber insurers increasingly scan applicants and ask for external exposure data.
 - Enterprise buyers send security questionnaires that ask "when was your last pentest?"
-- DORA applies to financial entities and their ICT suppliers.
+- DORA (the EU Digital Operational Resilience Act) applies to financial entities and their ICT suppliers.
 
-**Ideal customer profile (first 12 months).**
+**Ideal customer profile (first 12 months; the type of customer you target first).**
 
 1. Dutch SaaS and scale-ups (20 to 200 staff) selling to enterprises or government.
 2. NIS2 "important entities" with small IT teams: logistics, manufacturing, waste, food, digital providers.
@@ -44,17 +44,17 @@ Three subscription tiers share one platform; the difference is coverage, scan fr
 | Tier | Price (ex. VAT) | Assets | Scanning | Human involvement | Best for |
 | --- | --- | --- | --- | --- | --- |
 | Essentials | €149/mo | 1 root domain, up to 25 hosts | Monthly full recon + scan, weekly new-asset check | Analyst confirms any critical before it is reported | Small SaaS, agencies' clients |
-| Professional | €499/mo | 3 root domains, up to 150 hosts | Continuous monitoring, daily new-asset and new-CVE checks, on-demand retests | As Essentials, plus a quarterly 30-minute review call | Scale-ups, NIS2 important entities |
-| Business | from €1,490/mo | 10+ domains, authenticated web app testing | Continuous, plus authenticated DAST on 2 apps | Annual manual pentest (3 days) included, named analyst | Companies with audit or enterprise-buyer pressure |
+| Professional | €499/mo | 3 root domains, up to 150 hosts | Continuous monitoring, daily new-asset and new-CVE checks (CVE: a publicly registered known vulnerability with an ID number), on-demand retests (re-checking a finding after the customer says it is fixed) | As Essentials, plus a quarterly 30-minute review call | Scale-ups, NIS2 important entities |
+| Business | from €1,490/mo | 10+ domains, authenticated web app testing | Continuous, plus authenticated DAST (dynamic application security testing: attacking a running web app while logged in) on 2 apps | Annual manual pentest (3 days) included, named analyst | Companies with audit or enterprise-buyer pressure |
 
 **Add-ons and services**
 
 - Manual web/API pentest: from €4,500 for 3 days, scoped through the platform.
-- Pentest attestation letter for customers and auditors: included in Professional and Business.
-- Vulnerability disclosure (VDP) inbox: a hosted security.txt and triaged report inbox for the customer's own disclosure policy, €99/mo.
-- Partner (white-label) pricing for MSPs and agencies: 25 to 35% margin on list price.
+- Pentest attestation letter (a signed letter confirming the test took place and what it found) for customers and auditors: included in Professional and Business.
+- Vulnerability disclosure (VDP: a public policy that tells outsiders how to report security holes they find) inbox: a hosted security.txt (a standard file on a website that says where to report security issues) and triaged report inbox for the customer's own disclosure policy, €99/mo.
+- Partner (white-label: resold under the partner's own brand) pricing for MSPs and agencies: 25 to 35% margin on list price.
 
-**What every report contains:** executive summary, risk trend versus last month, new and resolved findings, each finding with evidence, CVSS and an AI-adjusted real-world severity, fix steps for the detected stack, and a compliance mapping (ISO 27001 Annex A 8.8, NIS2 Art. 21, SOC 2 CC7.1).
+**What every report contains:** executive summary, risk trend versus last month, new and resolved findings, each finding with evidence, CVSS (the standard 0 to 10 severity score) and an AI-adjusted real-world severity, fix steps for the detected stack, and a compliance mapping (ISO 27001 Annex A 8.8, NIS2 Art. 21, SOC 2 CC7.1).
 
 ## Competition
 
@@ -62,25 +62,25 @@ Fortivy's gap is the middle: more trustworthy and audit-ready than self-serve sc
 
 | Company | Model | Price signal | Strength | Where Fortivy wins |
 | --- | --- | --- | --- | --- |
-| [Zerocopter](https://www.zerocopter.com/) (NL) | Vetted-hacker community: CVD, recon, pentesting, bug bounty | Quote-based | Dutch trust brand, human researcher network | Fixed monthly price, instant self-serve onboarding, AI report every month |
+| [Zerocopter](https://www.zerocopter.com/) (NL) | Vetted-hacker community: CVD, recon, pentesting, bug bounty (CVD: coordinated vulnerability disclosure, an agreed process for reporting and fixing found holes; bug bounty: paying outside hackers per valid bug) | Quote-based | Dutch trust brand, human researcher network | Fixed monthly price, instant self-serve onboarding, AI report every month |
 | [ScriptJacker](https://scriptjacker.in/) | Manual pentest firm: web, API, mobile, cloud, red team, LLM testing | Quote-based, scope call | Depth of manual testing | Continuous coverage between tests, a fraction of the cost |
 | [Intruder](https://www.intruder.io/pricing) (UK) | Self-serve vulnerability scanning + AI analyst | Free tier; AI web app pentests from $3,500 | Polished product, free entry | EU/Dutch data residency, human-confirmed criticals, NIS2/Dutch reporting |
 | [Detectify](https://detectify.com/pricing) (SE) | Attack surface monitoring + app scanning | Published tiers | Strong crowdsourced payloads | Plain-language reports for non-security buyers, attestation letters |
 | Local MSPs / IT firms | Resell scanners, ad-hoc reports | Varies | Existing client relationships | Turn them into partners rather than competitors |
 
-Defensibility comes from three things that compound: the triage dataset (every confirmed or rejected finding trains better severity and false-positive models), the partner channel, and trust signals (certifications, insurance, disclosure track record).
+Defensibility (how hard it is for competitors to copy you) comes from three things that compound: the triage dataset (every confirmed or rejected finding trains better severity and false-positive models), the partner channel, and trust signals (certifications, insurance, disclosure track record).
 
-## Pricing and unit economics
+## Pricing and unit economics (revenue and cost per customer)
 
-Target gross margin is 75% or more on subscriptions; the main variable cost is analyst minutes, so triage quality drives margin directly. All figures below are planning estimates to be replaced with measured costs after the design-partner phase.
+Target gross margin (the share of revenue left after the direct cost of serving the customer) is 75% or more on subscriptions; the main variable cost is analyst minutes, so triage quality drives margin directly. All figures below are planning estimates to be replaced with measured costs after the design-partner phase.
 
 | Cost per customer per month (est.) | Essentials | Professional | Business |
 | --- | --- | --- | --- |
 | Servers, shared (app + scanner servers, EU) | €4 | €15 | €45 |
-| LLM usage (triage + report) | €4 | €15 | €40 |
-| Analyst time (at €60/h loaded) | 10 min = €10 | 30 min = €30 | 3 h = €180 |
+| LLM usage (triage + report; LLM: large language model, the AI) | €4 | €15 | €40 |
+| Analyst time (at €60/h loaded; loaded: including taxes, overhead and idle time) | 10 min = €10 | 30 min = €30 | 3 h = €180 |
 | Mollie fees, email relay, off-site backups | €3 | €5 | €10 |
-| Included manual pentest (amortised) | – | – | €300 |
+| Included manual pentest (amortised: the yearly cost spread over 12 months) | – | – | €300 |
 | **Total cost** | **€21** | **€65** | **€575** |
 | **Gross margin** | **86%** | **87%** | **61%** |
 
@@ -88,23 +88,23 @@ Target gross margin is 75% or more on subscriptions; the main variable cost is a
 
 The platform runs on a lean, self-hosted stack (one Python app with SQLite, scanner servers, the Claude API, Mollie for payments), so fixed infrastructure costs stay around €100 to €200 a month for the first year; the per-customer server line above spreads that cost.
 
-- Business tier margin is lower because of the included manual pentest; it pays for itself through upsell and retention, and its price floor should rise once demand is proven.
-- Annual prepay at a 15% discount improves cash flow and cuts churn.
-- Target CAC payback under 6 months; target logo churn under 2% per month.
-- Lead-magnet free scans cost roughly €3 each in compute and tokens; cap them at one per verified domain.
+- Business tier margin is lower because of the included manual pentest; it pays for itself through upsell (selling an existing customer a bigger plan or extra service) and retention (customers staying), and its price floor (the lowest price offered) should rise once demand is proven.
+- Annual prepay (paying for a year up front) at a 15% discount improves cash flow and cuts churn (customers cancelling).
+- Target CAC payback (CAC: customer acquisition cost, what it costs to win one customer; payback: the months of revenue needed to earn that back) under 6 months; target logo churn (the share of customers who cancel each month; customers are called logos because their logos end up on your website) under 2% per month.
+- Lead-magnet free scans (lead magnet: a free offer that attracts potential customers) cost roughly €3 each in compute and tokens; cap them at one per verified domain.
 
-## Go-to-market
+## Go-to-market (how you reach and win customers)
 
 Lead with a free, passive exposure check, convert through a verified free first scan, and scale through partners who already own the customer relationship.
 
-1. **Free exposure check (passive only).** A visitor enters a domain; Fortivy runs only passive OSINT (certificate transparency, DNS, public breach and tech-fingerprint data), so no authorization is needed. The result is a teaser score with the count of findings by severity, gated behind email signup.
-2. **Free first full scan.** After signup, the customer verifies domain ownership by DNS TXT record and e-signs the authorization. The first active scan and report are free; the paywall is on monthly continuity, retests and the attestation letter.
-3. **Design partners (months 1 to 3).** Ten friendly companies from Sander's network get free Professional for 6 months in exchange for weekly feedback, a testimonial and a case study.
+1. **Free exposure check (passive only).** A visitor enters a domain; Fortivy runs only passive OSINT (certificate transparency, DNS, public breach and tech-fingerprint data), so no authorization is needed. OSINT is open-source intelligence: information anyone can find in public sources. Certificate transparency logs list every HTTPS certificate issued, which reveals subdomains. The result is a teaser score with the count of findings by severity, gated behind email signup.
+2. **Free first full scan.** After signup, the customer verifies domain ownership by DNS TXT record and e-signs the authorization. The first active scan and report are free; the paywall (the point where the customer has to start paying) is on monthly continuity, retests and the attestation letter.
+3. **Design partners (months 1 to 3).** Ten friendly companies from Sander's network get free Professional for 6 months in exchange for weekly feedback, a testimonial and a case study (testimonial: a quote recommending you; case study: a published story of how a customer used the product).
 4. **Partner channel (from month 4).** MSPs, web agencies, hosting companies and ISO/NIS2 consultants resell or white-label Fortivy at 25 to 35% margin. An agency with 50 client sites is worth 50 Essentials subscriptions.
 5. **Content and authority.** A monthly "Dutch exposure report" with anonymized aggregate statistics, NIS2 checklists in Dutch, talks at local meetups (OWASP Netherlands chapter, security conferences), and a public disclosure track record.
-6. **Outbound, triggered.** Automated monitoring of signals such as new Cbw registrations, funding rounds and job posts for ISO officers feeds a short, personalized email sequence. Never scan a prospect's assets actively without their authorization; outbound only cites passive, public information.
+6. **Outbound, triggered.** (outbound: you contact prospects first, instead of waiting for them to find you; triggered: timed by events that signal a need) Automated monitoring of signals such as new Cbw registrations, funding rounds and job posts for ISO officers feeds a short, personalized email sequence. Never scan a prospect's assets actively without their authorization; outbound only cites passive, public information.
 
-**Funnel targets (assumptions):** in the Base scenario, 750 free checks per month by month 12 and 1,500 by month 24; 10% sign up, 30% of signups verify and run a first scan, 20% of those convert to paid. Partners and direct sales add the rest (see Financial projection).
+**Funnel targets (funnel: the steps from first visit to paying customer, with people dropping off at each step; assumptions):** in the Base scenario, 750 free checks per month by month 12 and 1,500 by month 24; 10% sign up, 30% of signups verify and run a first scan, 20% of those convert to paid. Partners and direct sales add the rest (see Financial projection).
 
 ## Team and operations
 
@@ -113,8 +113,8 @@ Fortivy can run with one founder plus one part-time security analyst until about
 | Role | When | Why |
 | --- | --- | --- |
 | Founder (Sander): product, engineering, sales | Day 1 | Builds the MVP and sells to design partners |
-| Freelance OSCP-certified analyst, \~8 h/week | Month 2 | Confirms critical findings, signs off reports, credibility |
-| Dutch ICT/privacy lawyer (retainer) | Month 1 | Reviews contracts, authorization flow and DPA |
+| Freelance OSCP-certified (OSCP: a well-known hands-on pentesting certification) analyst, \~8 h/week | Month 2 | Confirms critical findings, signs off reports, credibility |
+| Dutch ICT/privacy lawyer (retainer: a fixed monthly fee for being available) | Month 1 | Reviews contracts, authorization flow and DPA |
 | Accountant / bookkeeper | Month 1 | BV setup, VAT, Mollie reconciliation |
 | Full-time security engineer/analyst | \~50 customers or €15k MRR | Manual pentests, analyst queue, detection templates |
 | Partner/sales manager | \~€30k MRR | Runs the MSP and agency channel |
@@ -137,7 +137,7 @@ Unauthorized intrusion into a computer system is a crime under Article 138ab of 
 
 ## Financial projection
 
-The original targets (60 customers and €20k MRR at month 12, 250 customers and €95k MRR at month 24) are the upper bound. Three driver-based scenarios below test them. The model is [finance/scenario_model.py](finance/scenario_model.py): change the inputs and run `python3 docs/finance/scenario_model.py` to regenerate the tables. Replace the inputs with measured values after Gate A.
+The original targets (60 customers and €20k MRR at month 12, 250 customers and €95k MRR at month 24) are the upper bound. Three driver-based scenarios below test them. The model is [finance/scenario_model.py](finance/scenario_model.py): change the inputs and run `python3 docs/finance/scenario_model.py` to regenerate the tables. Replace the inputs with measured values after Gate A (the first go/no-go checkpoint in the Roadmap: the next phase starts only when its gate is met).
 
 ```mermaid
 xychart-beta
@@ -160,7 +160,7 @@ Bars: original target. Lines, top to bottom: High, Base, Low. The step at month 
 
 **What the model shows**
 
-- **ARPU, not customer count, is the main gap to the original target.** High reaches close to the planned customer numbers but only €63k MRR at month 24, because blended ARPU settles around €280 instead of rising to €380. Partner discounts, the Essentials-heavy partner mix and annual-prepay discounts all pull it down. Reaching €95k needs either more Business-tier customers or higher prices.
+- **ARPU, not customer count, is the main gap to the original target.** High reaches close to the planned customer numbers but only €63k MRR at month 24, because blended ARPU (average revenue per user: the average monthly revenue per customer across all tiers) settles around €280 instead of rising to €380. Partner discounts, the Essentials-heavy partner mix and annual-prepay discounts all pull it down. Reaching €95k needs either more Business-tier customers or higher prices.
 - **Base is the planning case.** It reaches Gate C (€15k MRR) around month 14, not month 12, and needs about €20k of cash before it turns positive.
 - **Low still needs funding.** Cumulative cash bottoms out near −€47k at month 19, with no full-time hire in 24 months. If Gate B results point to Low, raise a small round or keep a side income rather than hiring.
 - Manual pentest revenue is not in the model and comes on top.
@@ -226,9 +226,9 @@ Each phase starts only when the gate above it is met; if Gate A fails, Fortivy s
 | Risk | Impact | Mitigation |
 | --- | --- | --- |
 | A scan hits an asset the customer does not own | Criminal and civil liability, reputational damage | DNS/file ownership proof per root domain, re-verified before each run; scope engine blocks anything out of scope; IPs need extra proof |
-| A scan disrupts a customer's production system | Damages claim, churn | Non-destructive templates only by default, rate limits, time windows, one-click kill switch, liability cap in ToS, insurance |
+| A scan disrupts a customer's production system | Damages claim, churn | Non-destructive templates only by default, rate limits (caps on how many requests are sent per second), time windows, one-click kill switch (a button that stops all scanning at once), liability cap in ToS, insurance |
 | AI reports a false critical or misses one | Lost trust, liability | Human analyst confirms every critical/high before release; customer-facing "confidence" field; no warranty of completeness in ToS |
-| LLM leaks customer data | GDPR breach | EU-hosted or zero-retention model endpoints, DPA with the model provider, no training on customer data, minimal data in prompts |
+| LLM leaks customer data | GDPR breach | EU-hosted or zero-retention model endpoints (AI services that do not store what you send them), DPA with the model provider, no training on customer data, minimal data in prompts |
 | Commodity competition (Intruder, free tools) | Price pressure | Win on Dutch/NIS2 focus, human-confirmed findings, attestation letters and the partner channel |
 | Founder bandwidth | Slow growth, burnout | Automate everything in the blueprint first; freelance analyst from month 2 |
 | Scanning infrastructure flagged as abusive by the cloud provider | Workers shut down | Tell the provider in advance, use a provider that permits security scanning, publish scanner IPs and a contact page |

@@ -6,13 +6,13 @@ Dec 13, 2026 · @Sander Hahn
 
 ## MVP goal and success criteria
 
-The MVP proves one thing: that an AI-triaged external scan, delivered as a monthly report, is valuable enough that an SMB will pay €149 to €499 a month for it. Everything that does not serve that proof, or the legal safety of running it, is cut.
+The MVP proves one thing: that an AI-triaged external scan (triage: sorting findings by real risk), delivered as a monthly report, is valuable enough that an SMB will pay (small or medium-sized business) €149 to €499 a month for it. Everything that does not serve that proof, or the legal safety of running it, is cut.
 
-**The MVP promise to a customer:** "Verify your domain, sign once, and every month you get a short report of what an attacker can see and exploit on your external websites, with the false positives removed and fix steps for your stack."
+**The MVP promise to a customer:** "Verify your domain, sign once, and every month you get a short report of what an attacker can see and exploit on your external websites, with the false positives removed (false positives: reported problems that turn out not to be real) and fix steps for your stack."
 
-**Success criteria at the end of the design-partner phase (week 12 to 16)**
+**Success criteria at the end of the design-partner phase (week 12 to 16; design partners: the first friendly customers, who use the product free and help shape it)**
 
-- 10 design partners onboarded with zero manual setup by Fortivy.
+- 10 design partners onboarded with zero manual setup (onboarded: set up as a customer) by Fortivy.
 - 8 of 10 rate the monthly report 4/5 or higher for usefulness.
 - False-positive rate under 10% of reported findings, measured by analyst review.
 - Analyst time under 20 minutes per customer per month.
@@ -25,12 +25,12 @@ Twelve features make the cut. Each one is either required to deliver the report,
 
 | # | Feature | What it does | Why it is in the MVP |
 | --- | --- | --- | --- |
-| 1 | Self-serve signup and organization account | Built-in login with a passkey, or password plus TOTP; organization with up to 3 users | No onboarding calls; 2FA is expected from a security vendor |
+| 1 | Self-serve signup (customers sign up and pay without talking to sales) and organization account | Built-in login with a passkey, or password plus TOTP; organization with up to 3 users | No onboarding calls; 2FA is expected from a security vendor |
 | 2 | Domain ownership verification | DNS TXT token (fallback: file at /.well-known/fortivy-verify.txt), re-checked before every scan | Legal precondition for any active scan (Art. 138ab Sr) |
 | 3 | Click-through e-signed authorization and scope | Signer enters name, role and confirms authority; scope, test types and windows are generated from the verified domains; signed PDF stored with hash, IP and timestamp | Written authorization is mandatory; generating it from the platform removes manual contracting |
 | 4 | Scope engine | Single allow-list that every worker must check before sending a packet; resolves subdomains and rejects any IP or host not covered | The most important safety control; a bug here is a crime, not a bug |
-| 5 | Recon pipeline | Subdomain discovery, DNS, HTTP probing, port scan of top 1,000 ports, tech fingerprinting, TLS checks | Builds the asset inventory that the report and customers value most ("we didn't know that existed") |
-| 6 | Vulnerability scanning | Non-intrusive template scanning for known CVEs, misconfigurations, exposed panels, default credentials checks off by default, security headers, email security (SPF/DKIM/DMARC) | Finds the issues SMBs actually get breached through |
+| 5 | Recon pipeline (recon, short for reconnaissance: mapping everything a customer exposes to the internet) | Subdomain discovery, DNS, HTTP probing, port scan of top 1,000 ports, tech fingerprinting, TLS checks | Builds the asset inventory that the report and customers value most ("we didn't know that existed") |
+| 6 | Vulnerability scanning | Non-intrusive template scanning for known CVEs (CVE: a publicly registered known vulnerability with an ID number), misconfigurations, exposed panels, default credentials checks off by default, security headers, email security (SPF/DKIM/DMARC) | Finds the issues SMBs actually get breached through |
 | 7 | AI triage | Dedupe, false-positive filtering, real-world severity, grouping by root cause, confidence score | The core differentiator and the margin driver |
 | 8 | Analyst review queue | Every critical/high finding and any low-confidence item goes to a human queue before release | Trust and liability; keeps AI errors out of customer reports |
 | 9 | Monthly report (web + PDF) | Executive summary, trend, findings with evidence and stack-specific fixes, Dutch and English | The product the customer pays for |
@@ -38,7 +38,7 @@ Twelve features make the cut. Each one is either required to deliver the report,
 | 11 | Automated retest | Re-runs only the checks for a finding marked fixed and closes it if resolved | Cheap to build on the same pipeline; customers love proof of fix |
 | 12 | Billing and plan limits | Mollie subscriptions with iDEAL, SEPA Direct Debit and cards, plan limits on domains and hosts, VAT calculated in the app | Charging is the success criterion; Mollie and generated invoices remove all manual invoicing |
 
-**Also in, as plumbing:** an admin kill switch that stops all scans globally or per customer, audit logging of every scan action, email notifications (report ready, critical found, verification failed), and a passive-only free exposure check on the marketing site.
+**Also in, as plumbing:** an admin kill switch (a button that stops scanning at once) that stops all scans globally or per customer, audit logging of every scan action, email notifications (report ready, critical found, verification failed), and a passive-only free exposure check on the marketing site.
 
 ## Deliberately left out
 
@@ -47,10 +47,10 @@ These features are valuable later but would delay the proof, add legal risk, or 
 | Cut feature | Why it waits | When it comes back |
 | --- | --- | --- |
 | Unsupervised autonomous exploitation | Highest legal and disruption risk; not needed to prove report value | The AI scan engine runs in bounded verify-only mode in the MVP (see AI scan engine); deeper exploitation stays human-led, as a paid service from month 13 |
-| Authenticated web app scanning (DAST with login) | Credential handling, session logic and higher breakage risk | Business tier, month 9 to 12 |
+| Authenticated web app scanning (DAST with login; DAST: dynamic application security testing, attacking a running web app) | Credential handling, session logic and higher breakage risk | Business tier, month 9 to 12 |
 | Continuous (daily) monitoring | Monthly cadence is enough to validate value and keeps compute low | Professional tier at paid launch, month 4 to 6 |
 | Integrations (Jira, Slack, Teams, webhooks) | Nice to have; design partners can live with email + dashboard | Month 4 to 6, starting with Slack and Jira |
-| Partner / white-label portal | Needs proven product and pricing first | Month 7 to 12 |
+| Partner / white-label portal (white-label: resold under the partner's own brand) | Needs proven product and pricing first | Month 7 to 12 |
 | Internal network or agent-based scanning | Different product, more installation support | Not planned in year 1 |
 | Cloud configuration scanning (AWS/Azure/GCP) | Needs read access to customer clouds, a separate trust conversation | Year 2 candidate |
 | Bug bounty / researcher community | Needs scale, legal framework and payouts | Year 2+ |
@@ -158,7 +158,7 @@ In this layer the LLM decides what the scanner output means and how to explain i
 | --- | --- | --- | --- | --- |
 | Dedupe and grouping | Raw findings from all tools | Findings grouped by root cause (e.g. one outdated nginx across 12 hosts = 1 finding) | Rules first, small fast model for fuzzy matches | None |
 | False-positive filtering | Finding + request/response evidence + tech fingerprint | Verdict (real / likely false / needs check) + reasoning + confidence 0 to 1 | Mid-tier model | Anything under 0.8 confidence goes to the analyst |
-| Real-world severity | CVSS + exposure context (internet-facing, auth required, known exploited per CISA KEV, EPSS score) | Adjusted severity with a one-line justification | Mid-tier model | Every critical and high |
+| Real-world severity | CVSS (the standard 0 to 10 severity score) + exposure context (internet-facing, auth required, known exploited per CISA KEV, EPSS score). KEV: the US government list of vulnerabilities known to be exploited by attackers; EPSS: a daily estimate of how likely a vulnerability is to be exploited in the next 30 days | Adjusted severity with a one-line justification | Mid-tier model | Every critical and high |
 | Fix guidance | Finding + detected stack | Step-by-step fix for that stack (e.g. nginx config, WordPress plugin update) | Mid-tier model | Spot-checked weekly |
 | Report writing | Approved findings + last month's report | Executive summary, trend narrative, Dutch and English text | Mid- or top-tier model | Analyst approves reports with criticals |
 | Retest verdict | Original evidence + retest evidence | Fixed / not fixed / inconclusive | Rules + small model | Inconclusive goes to the analyst |
@@ -174,7 +174,7 @@ In this layer the LLM decides what the scanner output means and how to explain i
 
 ## AI scan engine
 
-Fortivy's scanning is built on an open-source AI pentest agent wherever it is safe to do so. The agent runs as its own pipeline stage after the template scan, it proves or rejects findings and looks for flaws templates miss, and it never acts outside the scope engine. The first engine is [Strix](https://github.com/usestrix/strix) (Apache-2.0), with [ARTEX](https://github.com/BaaRai/ARTEX) on hold as an alternative (see Engine choice).
+Fortivy's scanning is built on an open-source AI pentest agent (pentest: penetration test, trying to break in with permission) wherever it is safe to do so. The agent runs as its own pipeline stage after the template scan, it proves or rejects findings and looks for flaws templates miss, and it never acts outside the scope engine. The first engine is [Strix](https://github.com/usestrix/strix) (Apache-2.0), with [ARTEX](https://github.com/BaaRai/ARTEX) on hold as an alternative (see Engine choice).
 
 ### Where it sits in the pipeline
 
@@ -247,7 +247,7 @@ The MVP runs on a lean, self-hosted stack with four moving parts: one Python app
 | Job queue | A jobs table in the same SQLite database, run by Huey with its SQLite storage (or a small in-house worker loop) | No Redis or Celery; jobs are claimed in short write transactions |
 | Scan workers | Containers on a separate scanner server that fetch jobs and return results over an authenticated internal API | Workers never open the database file, which keeps SQLite on one host and scanners away from customer data |
 | Auth | Built in: passkeys (WebAuthn), or password plus TOTP; SSO only later for enterprise customers | Avoids an external auth service; 2FA from day one |
-| E-signing | Built-in click-to-accept with a logged signature (name, role, verified email, time, IP, document hash) | Valid for B2B terms in the EU; add a qualified e-signature for the scan authorization only if the lawyer asks |
+| E-signing | Built-in click-to-accept with a logged signature (name, role, verified email, time, IP, document hash) | Valid for B2B terms (B2B: business to business) in the EU; add a qualified e-signature for the scan authorization only if the lawyer asks |
 | Payments | Mollie: subscriptions, iDEAL, SEPA Direct Debit and cards | Dutch provider with Dutch payment methods; VAT is calculated in the app (21% for NL, reverse charge for EU business customers with a VIES-verified VAT number) |
 | Email | Lettermint: outbound API, plus inbound on `in.fortivy.com` delivered to the app as signed `message.inbound` webhooks. Human addresses (security@, privacy@) are Proton Mail mailboxes on the fortivy.com MX | Deliverability is not worth building; a Dutch provider that keeps email data in the EU |
 | PDF reports | HTML templates rendered with WeasyPrint | One template for web and PDF |
