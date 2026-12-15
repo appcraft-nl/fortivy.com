@@ -108,7 +108,7 @@ flowchart LR
     end
 
     assets["Customer assets<br/><small>verified domains only</small>"]
-    ext["External services<br/><small>Claude API, Mollie, SMTP</small>"]
+    ext["External services<br/><small>Claude API, Mollie, Lettermint</small>"]
 
     dash --> api
     analyst --> api
@@ -249,7 +249,7 @@ The MVP runs on a lean, self-hosted stack with four moving parts: one Python app
 | Auth | Built in: passkeys (WebAuthn), or password plus TOTP; SSO only later for enterprise customers | Avoids an external auth service; 2FA from day one |
 | E-signing | Built-in click-to-accept with a logged signature (name, role, verified email, time, IP, document hash) | Valid for B2B terms in the EU; add a qualified e-signature for the scan authorization only if the lawyer asks |
 | Payments | Mollie: subscriptions, iDEAL, SEPA Direct Debit and cards | Dutch provider with Dutch payment methods; VAT is calculated in the app (21% for NL, reverse charge for EU business customers with a VIES-verified VAT number) |
-| Email | Any EU SMTP relay | Deliverability is not worth building |
+| Email | Lettermint: outbound API, plus inbound on `in.fortivy.com` delivered to the app as signed `message.inbound` webhooks. Human addresses (security@, privacy@) are Proton Mail mailboxes on the fortivy.com MX | Deliverability is not worth building; a Dutch provider that keeps email data in the EU |
 | PDF reports | HTML templates rendered with WeasyPrint | One template for web and PDF |
 | Files and backups | Local disk; Litestream streams the SQLite database to encrypted off-site storage in the EU; nightly encrypted file backups | Point-in-time recovery without a database server |
 | Secrets | SOPS-encrypted environment files in the repository | No secrets service to run |
@@ -257,6 +257,8 @@ The MVP runs on a lean, self-hosted stack with four moving parts: one Python app
 | Hosting | 2 to 3 EU servers: one app and database server, one or two scanner servers | Data residency and a clear split between data and scanning |
 
 **Keeping the move to Postgres easy.** All database access goes through SQLAlchemy models and a repository layer that adds the organization filter to every query, so tenant isolation does not depend on database features. Avoid SQLite-only SQL, store timestamps in UTC, use text UUIDs as keys and SQLAlchemy's JSON type for evidence, and run the test suite against Postgres in CI from the start. Moving then means pointing the connection string at Postgres, running the Alembic migrations, copying the data and switching the Huey storage. Plan the move when any of these appears: write-lock waits from many workers saving results, more than one app server, or roughly 1,000 active customers.
+
+**Inbound mail handling.** The webhook endpoint verifies `X-Lettermint-Signature` against the raw request body with that webhook's signing secret, stores the event id under a unique constraint (Lettermint retries with the same id), queues the job and returns 2xx at once. Workers route on the envelope recipient (`data.recipient`, plus `data.subaddress` for plus addressing), never on the To or Cc headers. They sanitize HTML before display, skip or flag mail marked as spam, and never log bodies or signed attachment URLs. Lettermint keeps messages for 28 days by default, so the app stores whatever it needs for longer.
 
 **Open question:** confirm in writing that the chosen server provider's acceptable-use policy permits outbound authorized security scanning from the scanner servers; some EU budget hosts suspend accounts for port scanning.
 

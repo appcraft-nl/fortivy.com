@@ -98,7 +98,8 @@ At the end of the Services, the Processor makes the Controller's data available 
 | \[Server hosting provider\] | Dedicated or virtual servers for the platform, database and scanners | \[EU\] |
 | \[Backup storage provider\] | Encrypted off-site backups of the database and files | \[EU\] |
 | \[LLM provider, e.g. Anthropic\] | AI triage and report drafting | \[Confirm processing location and transfer mechanism\] |
-| \[SMTP relay provider\] | Transactional email | \[EU\] |
+| Lettermint B.V. | Outbound and inbound transactional email | EU (hosting in the Netherlands, encrypted backups in Germany) |
+| Proton AG | Mailboxes for security@, privacy@ and staff email, including incident and data subject correspondence | Switzerland (EU adequacy decision) |
 | \[Mollie B.V.\] | Payments (independent controller for payment data) | Netherlands |
 | \[Freelance security analyst(s)\] | Review of findings | Netherlands / EU |
 
@@ -106,6 +107,7 @@ At the end of the Services, the Processor makes the Controller's data available 
 
 **Notes for the lawyer**
 
+- Proton stores mail in Switzerland, outside the EEA. Confirm that the Swiss adequacy decision covers it under section 6 and that Proton's DPA is enough.
 - Confirm the role split: Fortivy as processor for scan data, and as controller for account and billing data and for aggregated statistics.
 - Confirm the transfer basis for the LLM provider and whether a transfer impact assessment is needed.
 - Check whether customers under the Cyberbeveiligingswet will demand stricter breach timelines (for example 24 hours).

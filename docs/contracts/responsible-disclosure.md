@@ -2,7 +2,7 @@
 
 > Source: this file was moved from the Claude Doc [Fortivy contract templates](https://claude.ai/artifact/J6GRwbtz7LVuAxscm1swE4#0e146cca-6096) on 2026-12-15. The repo copy is now the main version; edit it here.
 
-**TEMPLATE. Review by a Dutch lawyer required before publishing. Not legal advice.** Follows the structure of the NCSC's Coordinated Vulnerability Disclosure guideline. Publish it at fortivy.\[tld\]/responsible-disclosure and reference it from /.well-known/security.txt. The same text, with names swapped, is the template for customers who buy the hosted VDP add-on.
+**TEMPLATE. Review by a Dutch lawyer required before publishing. Not legal advice.** Follows the structure of the NCSC's Coordinated Vulnerability Disclosure guideline. Publish it at fortivy.com/responsible-disclosure and reference it from /.well-known/security.txt. The same text, with names swapped, is the template for customers who buy the hosted VDP add-on.
 
 **Fortivy Coordinated Vulnerability Disclosure Policy**
 
@@ -10,13 +10,13 @@ We build security tools, so we hold our own systems to a high standard. If you f
 
 ## Scope
 
-In scope: fortivy.\[tld\] and its subdomains, the Fortivy dashboard and API, and our scanner infrastructure.
+In scope: fortivy.com and its subdomains, the Fortivy dashboard and API, and our scanner infrastructure.
 
 Out of scope: third-party services we use (report those to the vendor), findings from automated scanners without a demonstrated impact, missing best-practice headers without a working exploit, social engineering and physical attacks, and denial-of-service.
 
 ## How to report
 
-Email \[security@fortivy.tld\], encrypted with our PGP key at \[URL\] if possible. Please include:
+Email security@fortivy.com, encrypted with our PGP key at \[URL\] if possible. Please include:
 
 - the vulnerability and where it is (URL, endpoint, parameter);
 - the steps to reproduce it and, if possible, a proof of concept;
@@ -42,12 +42,12 @@ Email \[security@fortivy.tld\], encrypted with our PGP key at \[URL\] if possibl
 ## security.txt
 
 ```text
-Contact: mailto:security@fortivy.tld
+Contact: mailto:security@fortivy.com
 Expires: [date within one year]
-Encryption: https://fortivy.tld/pgp-key.txt
-Policy: https://fortivy.tld/responsible-disclosure
+Encryption: https://fortivy.com/pgp-key.txt
+Policy: https://fortivy.com/responsible-disclosure
 Preferred-Languages: nl, en
-Canonical: https://fortivy.tld/.well-known/security.txt
+Canonical: https://fortivy.com/.well-known/security.txt
 ```
 
 ---

@@ -106,7 +106,7 @@ Safety controls are code paths that run on every request, so they never depend o
 
 ## Services: built in and external
 
-Fortivy self-hosts nearly everything on a lean stack: one Python app (FastAPI, Jinja and htmx) with a SQLite database and a SQLite-backed job queue, plus scanner servers. Only payments, email delivery and the LLM stay external.
+Fortivy self-hosts nearly everything on a lean stack: one Python app (FastAPI, Jinja and htmx) with a SQLite database and a SQLite-backed job queue, plus scanner servers. Only payments, email (Lettermint for the app, Proton Mail for people) and the LLM stay external.
 
 | Need | Built in or external | Automates |
 | --- | --- | --- |
@@ -116,7 +116,8 @@ Fortivy self-hosts nearly everything on a lean stack: one Python app (FastAPI, J
 | Company data | External lookups: KvK API and EU VIES VAT check | Validates customer and signer company details at signup |
 | Authentication | Built in: passkeys, or password plus TOTP | Login security, password resets |
 | Job queue and scheduling | Built in: Huey on SQLite | Monthly runs, retests, reminders, dunning emails |
-| Transactional and nurture email | External: any EU SMTP relay; sequences sent by the app | Verification reminders, reports, dunning, nurture |
+| Transactional and nurture email | External: Lettermint (EU) via its API; sequences sent by the app | Verification reminders, reports, dunning, nurture |
+| Inbound email | External: Lettermint inbound on `in.fortivy.com`, delivered to the app as signed webhooks; security@ and privacy@ are Proton Mail mailboxes | Customer replies to reports and reminders land on the right account and ticket |
 | CRM | Built in at first: a leads table and simple pipeline view in the admin console | Lead scoring, partner deal registration |
 | AI | External: Claude API behind one interface, open model via Ollama as fallback | Triage, report writing, support assistant |
 | Backups | Built in: Litestream streams SQLite to encrypted off-site EU storage | Point-in-time recovery |

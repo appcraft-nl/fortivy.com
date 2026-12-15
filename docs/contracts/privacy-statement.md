@@ -5,7 +5,7 @@
 **TEMPLATE. Review by a Dutch privacy lawyer required before publishing. Not legal advice.** Covers the processing where Fortivy is the controller (Articles 13 and 14 GDPR). Scan data processed for customers is covered by the Data Processing Agreement.
 
 **Fortivy Privacy Statement**\
-Last updated \[date\]. \[Fortivy B.V.\], \[address\], KvK \[number\], is responsible for the processing described here. Contact: \[privacy@fortivy.tld\].
+Last updated \[date\]. \[Fortivy B.V.\], \[address\], KvK \[number\], is responsible for the processing described here. Contact: privacy@fortivy.com.
 
 ## What we collect and why
 
@@ -21,7 +21,7 @@ Last updated \[date\]. \[Fortivy B.V.\], \[address\], KvK \[number\], is respons
 
 ## Who we share data with
 
-We use service providers (processors) for hosting, backups, email delivery, payments (Mollie) and AI processing, listed at \[URL\]. We do not sell personal data. We share data with authorities only when legally required.
+We use service providers (processors) for hosting, backups, email delivery (Lettermint), mailboxes (Proton Mail), payments (Mollie) and AI processing, listed at \[URL\]. We do not sell personal data. We share data with authorities only when legally required.
 
 ## Transfers outside the EU
 
@@ -33,7 +33,7 @@ We use AI to triage security findings about systems, not to make decisions about
 
 ## Your rights
 
-You can ask us for access, correction, deletion, restriction or portability of your data, and you can object to processing based on legitimate interest, including direct marketing. Email \[privacy@fortivy.tld\]; we respond within one month. You can also complain to the Dutch Data Protection Authority (Autoriteit Persoonsgegevens).
+You can ask us for access, correction, deletion, restriction or portability of your data, and you can object to processing based on legitimate interest, including direct marketing. Email privacy@fortivy.com; we respond within one month. You can also complain to the Dutch Data Protection Authority (Autoriteit Persoonsgegevens).
 
 ## Security
 

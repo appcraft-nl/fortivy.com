@@ -22,7 +22,7 @@
 
 ## 3. Account
 
-3.1 The person creating the Account confirms that they are authorized to bind the Customer. 3.2 The Customer keeps login credentials confidential, enables two-factor authentication where offered, and is responsible for all activity under its Account. 3.3 The Customer notifies Fortivy immediately at \[security@fortivy.example\] of any suspected unauthorized use.
+3.1 The person creating the Account confirms that they are authorized to bind the Customer. 3.2 The Customer keeps login credentials confidential, enables two-factor authentication where offered, and is responsible for all activity under its Account. 3.3 The Customer notifies Fortivy immediately at security@fortivy.com of any suspected unauthorized use.
 
 ## 4. The Services
 
