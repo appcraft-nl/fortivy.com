@@ -22,9 +22,31 @@ The design rule is that automation may always stop or narrow testing on its own,
 
 ## End-to-end flow
 
-*Diagram: Five human gates guard an otherwise automated customer lifecycle (Customer lifecycle · 11 automated stages, 5 human gates)*
+```mermaid
+flowchart TB
+    s1["1 Free exposure check (passive only)"] --> s2["2 Signup, KvK and VAT check"]
+    s2 --> s3["3 Domain verification"]
+    s3 --> s4["4 Contracts and e-signature"]
+    s4 --> s5["5 Payment and invoicing"]
+    s5 --> s6["6 Pre-flight, recon and scanning"]
+    s6 --> s7["7 AI triage"]
+    s7 --> s8["8 Report delivery"]
+    s8 --> s9["9 Retests and new-asset alerts"]
+    s9 -- monthly cycle --> s6
+    s9 --> s10["10 Renewal, dunning, offboarding"]
+    s10 --> s11["11 Support assistant"]
 
-_(The interactive diagram is not in the markdown export. View it in the [original doc](https://claude.ai/artifact/LcgXFsfNKihVWHj2hqJtum).)_
+    g2["Gate 2 · Scope exceptions<br/><small>IP ranges, CDNs, partner signatures</small>"] -.-> s3
+    g3["Gate 3 · Safety incidents<br/><small>kill switch used, abuse reports</small>"] -.-> s6
+    g4["Gate 4 · Compromise found<br/><small>existing breach or illegal content</small>"] -.-> s6
+    g1["Gate 1 · Finding confirmation<br/><small>criticals, highs, low AI confidence</small>"] -.-> s7
+    g5["Gate 5 · Non-standard requests<br/><small>pentests, disputes, custom contracts</small>"] -.-> s11
+
+    classDef gate fill:#dbeafe,stroke:#2563eb,stroke-width:2px;
+    class g1,g2,g3,g4,g5 gate
+```
+
+White boxes run on the platform without staff; blue boxes are the human gates in the analyst console. Stages 6 to 9 repeat every month.
 
 A gate only receives work when its trigger fires; on a normal month, a customer with no critical findings passes through every stage without anyone at Fortivy touching it.
 

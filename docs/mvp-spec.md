@@ -61,17 +61,68 @@ These features are valuable later but would delay the proof, add legal risk, or 
 
 ## Customer journey
 
-*Diagram: Only one step between signup and a monthly report needs a human (Customer journey · 10 steps, 1 human step)*
+```mermaid
+flowchart TB
+    signup["Sign up<br/><small>after free exposure check</small>"] --> verify["Verify domain<br/><small>DNS TXT record</small>"]
+    verify --> authorize["Sign authorization<br/><small>scope and time windows</small>"]
+    authorize --> plan["Choose plan<br/><small>Mollie: iDEAL, SEPA, card</small>"]
+    plan --> scan
 
-_(The interactive diagram is not in the markdown export. View it in the [original doc](https://claude.ai/artifact/VvE4TnEWsTdqAUegsCBRSa).)_
+    subgraph monthly["Monthly cycle"]
+        scan["Monthly scan<br/><small>verified scope only</small>"] --> triage["AI triage<br/><small>removes noise, rates risk</small>"]
+        triage --> review["Analyst review<br/><small>criticals, highs, unsure</small>"]
+        review --> report["Report published<br/><small>web, PDF and email</small>"]
+        report --> fix["Customer fixes<br/><small>marks finding fixed</small>"]
+        fix --> retest["Automated retest<br/><small>closes or reopens it</small>"]
+        retest -- next monthly cycle --> scan
+    end
+
+    classDef human fill:#dbeafe,stroke:#2563eb,stroke-width:2px;
+    class review human
+```
+
+Blue box: a human step. Every other step runs without Fortivy staff.
 
 A design partner skips the payment step; everything else is identical, so the design-partner phase also tests the self-serve flow. Low and medium findings with high AI confidence go straight from triage to the report.
 
 ## Architecture
 
-*Diagram: Every scanner request passes the scope engine before it reaches a customer (MVP architecture · control plane, scanner network, external services)*
+```mermaid
+flowchart LR
+    subgraph users["Users"]
+        dash["Customer dashboard<br/><small>findings, reports, retests</small>"]
+        analyst["Analyst console<br/><small>review queue, kill switch</small>"]
+        site["Marketing site<br/><small>passive free exposure check</small>"]
+    end
 
-_(The interactive diagram is not in the markdown export. View it in the [original doc](https://claude.ai/artifact/VvE4TnEWsTdqAUegsCBRSa).)_
+    subgraph app["App server · EU"]
+        api["API (FastAPI)<br/><small>auth, Jinja + htmx pages</small>"]
+        queue["Scheduler and Huey queue<br/><small>jobs table in SQLite</small>"]
+        scope["Scope engine<br/><small>allow-list, rate limits, stop</small>"]
+        db[("SQLite (WAL mode)<br/><small>audit log, Litestream backup</small>")]
+        triage["Triage and report service<br/><small>LLM calls, PDF rendering</small>"]
+    end
+
+    subgraph scanners["Scanner network · isolated"]
+        workers["Scan workers<br/><small>ProjectDiscovery tools<br/>in containers, published IPs</small>"]
+    end
+
+    assets["Customer assets<br/><small>verified domains only</small>"]
+    ext["External services<br/><small>Claude API, Mollie, SMTP</small>"]
+
+    dash --> api
+    analyst --> api
+    site --> api
+    queue --> workers
+    workers -- check --> scope
+    workers -- probe --> assets
+    triage --> ext
+
+    classDef core fill:#dbeafe,stroke:#2563eb,stroke-width:2px;
+    class scope core
+```
+
+Blue: the safety core. Workers ask it before every request; it also holds the kill switch and rate limits.
 
 Scanners run in a separate network with no access to the database; they receive a job, ask the scope engine before each request, and return results to the queue. A compromised or misbehaving worker therefore cannot read other customers' data or widen its own scope.
 
@@ -211,9 +262,32 @@ The MVP runs on a lean, self-hosted stack with four moving parts: one Python app
 
 ## Build plan
 
-*Chart: First design partner reports ship in week 10 of a 12-week build (Build plan · 12 weeks, one builder)*
-
-_(The interactive chart is not in the markdown export. View it in the [original doc](https://claude.ai/artifact/VvE4TnEWsTdqAUegsCBRSa).)_
+```mermaid
+gantt
+    title First design partner reports ship in week 10 of a 12-week build
+    %% One full-time builder; safety controls come before any scanning of others' assets.
+    %% Dates are placeholders: 2024-01-01 is ISO week 1, so the axis reads W1 to W12.
+    dateFormat YYYY-MM-DD
+    axisFormat W%V
+    tickInterval 1week
+    weekday monday
+    section Foundation
+    Accounts, orgs, database          :2024-01-01, 14d
+    Domain verification, e-sign       :2024-01-08, 14d
+    Scope engine, kill switch, audit  :2024-01-15, 14d
+    section Scanning
+    Recon and scan workers            :2024-01-22, 21d
+    Dogfood on own domains            :milestone, 2024-02-05, 0d
+    section Triage and reports
+    AI triage, analyst queue          :2024-02-05, 21d
+    Reports, web + PDF, NL/EN         :2024-02-12, 21d
+    Dashboard and retests             :2024-02-19, 21d
+    First design partner reports      :crit, milestone, 2024-03-04, 0d
+    section Go live
+    Mollie billing, VAT               :2024-03-04, 14d
+    Free exposure check, website      :2024-03-11, 14d
+    All 10 design partners live       :milestone, 2024-03-18, 0d
+```
 
 The order is deliberate: verification, authorization and the scope engine are finished before any scanner can reach a customer, and the first scans run only against Fortivy's own domains. Durations assume one full-time builder using AI coding tools; a freelance analyst joins from week 6 to review triage output.
 

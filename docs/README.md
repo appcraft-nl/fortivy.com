@@ -11,4 +11,4 @@ Planning documents for Fortivy, moved here from Claude Docs on 2026-12-15. Each 
 | [Strix scan plan](strix-scan-plan.md) | Plan to scan Fortivy's own domains with Strix, starting with appcraft.nl |
 | [AI pentest frameworks](research/ai-pentest-frameworks.md) | Decepticon, ARTEX, PentAGI, Strix: roles, licenses, comparison table |
 
-Diagrams and charts from the Claude Docs did not survive the markdown export; each file links to its original where one was.
+Diagrams and charts are drawn in [Mermaid](https://mermaid.js.org), which GitHub renders directly in markdown.

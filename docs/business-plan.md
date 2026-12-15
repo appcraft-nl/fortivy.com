@@ -137,9 +137,29 @@ Unauthorized intrusion into a computer system is a crime under Article 138ab of 
 
 ## Financial projection
 
-*Chart: Planned MRR grows to about €95k by month 24 (Planning assumptions · 24 months from launch)*
+```mermaid
+xychart-beta
+    title "Planned MRR grows to about €95k by month 24"
+    x-axis "Month" [M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, M19, M20, M21, M22, M23, M24]
+    y-axis "MRR (€, planning assumption)" 0 --> 100000
+    bar [0, 0, 0, 1500, 2736, 4312, 6240, 8532, 10880, 13608, 16728, 19920, 24864, 29920, 35432, 41064, 47168, 53400, 59760, 66612, 73232, 80352, 87608, 95000]
+    line [15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000]
+    line [30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000]
+```
 
-_(The interactive chart is not in the markdown export. View it in the [original doc](https://claude.ai/artifact/JQeEGURJmbzoGgGf2m2R85).)_
+Bars: MRR = customers × blended ARPU. Lines: hiring thresholds, security engineer at €15k MRR and partner manager at €30k MRR. Month 12: €20k with 60 customers; month 24: €95k with 250 customers. Months 1 to 3 are free design partners with no revenue; blended ARPU rises from €300 to €380 as customers move up tiers.
+
+| Month | Customers | ARPU (€) | MRR (€) |
+| --- | --- | --- | --- |
+| 4 | 5 | 300 | 1,500 |
+| 6 | 14 | 308 | 4,312 |
+| 9 | 34 | 320 | 10,880 |
+| 12 | 60 | 332 | 19,920 |
+| 15 | 103 | 344 | 35,432 |
+| 18 | 150 | 356 | 53,400 |
+| 21 | 199 | 368 | 73,232 |
+| 24 | 250 | 380 | 95,000 |
+
 
 The plan reaches about €20k MRR (€240k ARR) at month 12 and €95k MRR (€1.14M ARR) at month 24, with the dashed lines marking the MRR levels that fund each key hire. Manual pentest revenue comes on top and is not in the chart.
 
@@ -147,9 +167,23 @@ The plan reaches about €20k MRR (€240k ARR) at month 12 and €95k MRR (€1
 
 ## Roadmap
 
-*Diagram: Fortivy charges only after design partners prove the reports useful (Roadmap · 5 phases, 4 gates)*
+```mermaid
+flowchart TB
+    p1["<b>1 · Foundation</b> (month 0 to 1)<br/>Dutch BV, insurance, lawyer review of contracts, MVP build starts"]
+    g0{{"Ready: insurance active, contracts reviewed,<br/>scope engine tested on own domains"}}
+    p2["<b>2 · MVP and design partners</b> (month 1 to 3)<br/>Scanner, AI triage and monthly report live for 10 free design partners"]
+    ga{{"<b>Gate A:</b> 8 of 10 partners rate reports useful ·<br/>zero safety incidents · false positives under 10%"}}
+    p3["<b>3 · Paid launch</b> (month 4 to 6)<br/>Self-serve signup, e-signing, Mollie billing; Essentials and Professional on sale"]
+    gb{{"Gate B: 20 paying customers · churn under 3% a month"}}
+    p4["<b>4 · Partner channel and continuous monitoring</b> (month 7 to 12)<br/>Partner programme for MSPs and agencies, continuous monitoring, first full-time hire"]
+    gc{{"Gate C: €15k MRR · 5 active partners"}}
+    p5["<b>5 · Expand</b> (month 13 to 24)<br/>Business tier, manual pentests, ISO 27001 for Fortivy, first customers in Belgium and Germany"]
 
-_(The interactive diagram is not in the markdown export. View it in the [original doc](https://claude.ai/artifact/JQeEGURJmbzoGgGf2m2R85).)_
+    p1 --> g0 --> p2 --> ga --> p3 --> gb --> p4 --> gc --> p5
+
+    classDef key fill:#dbeafe,stroke:#2563eb,stroke-width:2px;
+    class ga key
+```
 
 Each phase starts only when the gate above it is met; if Gate A fails, Fortivy stays free with design partners and iterates on report quality rather than pushing paid launch.
 
