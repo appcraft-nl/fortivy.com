@@ -11,7 +11,7 @@ Fortivy sells continuous, AI-driven external security testing as a monthly subsc
 - **Why now:** the Dutch Cyberbeveiligingswet (NIS2) took effect on 15 August 2026 and puts a duty of care and board accountability on thousands of organizations. Their suppliers feel the same pressure through security questionnaires.
 - **Wedge:** priced between a free scanner and a €10k+ manual pentest, with the report quality of the latter. AI does recon, triage, reporting and retests; humans sign off on criticals and run optional manual tests.
 - **Model:** self-serve SaaS tiers from €149 to €1,490 per month, plus manual pentests and a partner channel through MSPs and web agencies.
-- **Targets (assumptions, to validate with design partners):** 10 design partners by month 3, 60 paying customers and about €20k MRR by month 12, 250 customers and about €95k MRR by month 24.
+- **Targets (assumptions, to validate with design partners):** 10 design partners by month 3. The original target of €20k MRR at month 12 and €95k at month 24 is the upper bound. The Base scenario reaches about €12k MRR at month 12 and €45k at month 24, and needs about €20k of cash (see Financial projection).
 - **Operating principle:** every step that can run unattended does; humans stay on legal authorization edge cases, critical-finding confirmation, manual exploitation and customer escalations.
 
 ## Problem and market
@@ -104,7 +104,7 @@ Lead with a free, passive exposure check, convert through a verified free first 
 5. **Content and authority.** A monthly "Dutch exposure report" with anonymized aggregate statistics, NIS2 checklists in Dutch, talks at local meetups (OWASP Netherlands chapter, security conferences), and a public disclosure track record.
 6. **Outbound, triggered.** Automated monitoring of signals such as new Cbw registrations, funding rounds and job posts for ISO officers feeds a short, personalized email sequence. Never scan a prospect's assets actively without their authorization; outbound only cites passive, public information.
 
-**Funnel targets (assumptions):** 2,000 free checks per month by month 12, 10% sign up, 30% of signups verify and run a first scan, 25% of those convert to paid.
+**Funnel targets (assumptions):** in the Base scenario, 750 free checks per month by month 12 and 1,500 by month 24; 10% sign up, 30% of signups verify and run a first scan, 20% of those convert to paid. Partners and direct sales add the rest (see Financial projection).
 
 ## Team and operations
 
@@ -137,33 +137,67 @@ Unauthorized intrusion into a computer system is a crime under Article 138ab of 
 
 ## Financial projection
 
+The original targets (60 customers and €20k MRR at month 12, 250 customers and €95k MRR at month 24) are the upper bound. Three driver-based scenarios below test them. The model is [finance/scenario_model.py](finance/scenario_model.py): change the inputs and run `python3 docs/finance/scenario_model.py` to regenerate the tables. Replace the inputs with measured values after Gate A.
+
 ```mermaid
 xychart-beta
-    title "Planned MRR grows to about €95k by month 24"
+    title "MRR by scenario against the original target"
     x-axis "Month" [M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, M19, M20, M21, M22, M23, M24]
     y-axis "MRR (€, planning assumption)" 0 --> 100000
     bar [0, 0, 0, 1500, 2736, 4312, 6240, 8532, 10880, 13608, 16728, 19920, 24864, 29920, 35432, 41064, 47168, 53400, 59760, 66612, 73232, 80352, 87608, 95000]
-    line [15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000]
-    line [30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000, 30000]
+    line [0, 0, 0, 600, 1500, 2500, 7200, 8700, 10500, 12500, 14800, 17400, 20600, 23900, 27400, 30900, 34500, 38300, 42100, 46100, 50100, 54200, 58400, 62700]
+    line [0, 0, 0, 600, 1200, 2000, 5400, 6500, 7700, 9100, 10600, 12300, 14500, 16800, 19200, 21700, 24300, 27000, 29800, 32700, 35700, 38800, 41900, 45100]
+    line [0, 0, 0, 300, 600, 1000, 2800, 3200, 3600, 4000, 4500, 5000, 5600, 6300, 6900, 7600, 8300, 9000, 9700, 10400, 11200, 11900, 12700, 13400]
 ```
 
-Bars: MRR = customers × blended ARPU. Lines: hiring thresholds, security engineer at €15k MRR and partner manager at €30k MRR. Month 12: €20k with 60 customers; month 24: €95k with 250 customers. Months 1 to 3 are free design partners with no revenue; blended ARPU rises from €300 to €380 as customers move up tiers.
+Bars: original target. Lines, top to bottom: High, Base, Low. The step at month 7 is the design partners starting to pay.
 
-| Month | Customers | ARPU (€) | MRR (€) |
+| Scenario | Customers M12 | MRR M12 | Customers M24 | MRR M24 | ARPU M24 | Lowest cumulative cash | Monthly result positive (incl. founder pay) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Low | 17 | €4,962 | 49 | €13,423 | €271 | −€47,237 (M19) | M20 |
+| Base | 45 | €12,286 | 163 | €45,125 | €276 | −€20,257 (M6) | M11 |
+| High | 63 | €17,368 | 223 | €62,723 | €282 | −€19,562 (M6) | M10 |
+
+**What the model shows**
+
+- **ARPU, not customer count, is the main gap to the original target.** High reaches close to the planned customer numbers but only €63k MRR at month 24, because blended ARPU settles around €280 instead of rising to €380. Partner discounts, the Essentials-heavy partner mix and annual-prepay discounts all pull it down. Reaching €95k needs either more Business-tier customers or higher prices.
+- **Base is the planning case.** It reaches Gate C (€15k MRR) around month 14, not month 12, and needs about €20k of cash before it turns positive.
+- **Low still needs funding.** Cumulative cash bottoms out near −€47k at month 19, with no full-time hire in 24 months. If Gate B results point to Low, raise a small round or keep a side income rather than hiring.
+- Manual pentest revenue is not in the model and comes on top.
+
+**Inputs by scenario**
+
+| Input | Low | Base | High |
 | --- | --- | --- | --- |
-| 4 | 5 | 300 | 1,500 |
-| 6 | 14 | 308 | 4,312 |
-| 9 | 34 | 320 | 10,880 |
-| 12 | 60 | 332 | 19,920 |
-| 15 | 103 | 344 | 35,432 |
-| 18 | 150 | 356 | 53,400 |
-| 21 | 199 | 368 | 73,232 |
-| 24 | 250 | 380 | 95,000 |
+| Free exposure checks per month, M12 → M24 | 300 → 600 | 750 → 1,500 | 1,200 → 2,000 |
+| Check → signup → verified scan → paid | 8% · 25% · 15% | 10% · 30% · 20% | 10% · 30% · 20% |
+| Direct sales from network and outbound, per month | 1 | 1.5 | 1.5 |
+| Design partners converting to paid Professional at month 7 | 3 of 10 | 5 of 10 | 7 of 10 |
+| Active partners, M12 → M24 | 2 → 4 | 3 → 8 | 4 → 8 |
+| New customers per partner per month | 0.5 | 0.75 | 0.75 |
+| Monthly logo churn | 4% | 3% | 2% |
+| Revenue on annual prepay (15% discount) | 20% | 25% | 30% |
 
+Shared assumptions: paid launch in month 4, partners from month 7, Business tier from month 13. Direct customers split 60% Essentials and 40% Professional, then 55/40/5 once Business is on sale. Partner customers split 80% Essentials and 20% Professional, and Fortivy keeps 70% of list price. Variable costs per customer are those in the unit economics table.
 
-The plan reaches about €20k MRR (€240k ARR) at month 12 and €95k MRR (€1.14M ARR) at month 24, with the dashed lines marking the MRR levels that fund each key hire. Manual pentest revenue comes on top and is not in the chart.
+**Costs**
 
-**Start-up costs (first 6 months, est.):** €8k to €15k for the BV, lawyer review of contracts, insurance, a freelance analyst and cloud costs. The plan assumes Sander self-funds until about month 9; a small angel or innovation-credit round (for example RVO's innovatiekrediet or a regional fund) is optional, not required.
+| Cost | Amount (est.) | From |
+| --- | --- | --- |
+| BV setup and lawyer review of the contract set | €8,500 one-off | Month 1 |
+| Infrastructure | €150/mo | Month 1 |
+| Lawyer retainer | €300/mo | Month 1 |
+| Accountant | €250/mo | Month 1 |
+| Professional indemnity and cyber insurance | €400/mo | Month 1 |
+| Tools and SaaS (incl. Lettermint, Proton Mail) | €200/mo | Month 1 |
+| Freelance analyst minimum (hours beyond it are in variable costs) | €1,000/mo | Month 2 until the first hire |
+| Marketing | €750/mo | Month 4 |
+| Founder pay (employer cost) | €5,000/mo | Month 10 |
+| Security engineer | €8,000/mo | MRR ≥ €15k |
+| Partner manager | €7,000/mo | MRR ≥ €30k |
+| Customer success (part-time) | €3,000/mo | 150 customers |
+
+Cumulative cash counts no founder pay for months 1 to 9, so Sander's own living costs for that period come on top. Start-up costs are higher than the earlier €8k to €15k estimate: the Base case needs about €20k in the business by month 6. RVO's innovatiekrediet or a regional fund remain options.
 
 ## Roadmap
 

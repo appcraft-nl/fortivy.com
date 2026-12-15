@@ -5,6 +5,7 @@ Planning documents for Fortivy, moved here from Claude Docs on 2026-12-15. Each 
 | Document | What it covers |
 | --- | --- |
 | [Business plan](business-plan.md) | Market, pricing tiers, go-to-market and 24-month plan |
+| [Scenario model](finance/scenario_model.py) | Driver-based 24-month revenue, cost and cash model behind the business plan's scenarios |
 | [MVP spec](mvp-spec.md) | MVP features, lean stack, AI scan engine (Strix) and 12-week build plan |
 | [Automation blueprint](automation-blueprint.md) | Customer lifecycle automation and the five human gates |
 | [Contract templates](contracts/README.md) | ToS, Authorization & Scope, DPA, Responsible Disclosure, Privacy Statement, Partner Agreement (lawyer review required) |
